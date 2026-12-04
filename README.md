@@ -15,11 +15,11 @@ Or see every version on the [Releases page](https://github.com/MilkshakeSR/Midni
 
 > **Play money only.** Chips have no cash value and can't be bought or withdrawn. No ads, no purchases, no online play, no gambling sites.
 
-> **Preview (0.x).** The Casino is new. Every room is the complete game, and more is coming: a 3D lobby, a casino-wide profile, statistics and challenges.
+> **Preview (0.x).** The Casino is new. Every room is the complete game, and more is coming: a casino-wide profile, statistics, a Hall of Fame and challenges.
 
 ## Screenshots
 
-![The Casino lobby, with a door to each room](screenshots/lobby.png)
+![The Grand Hall: the 3D casino floor, with an entrance for each room](screenshots/lobby.png)
 ![The Roulette room](screenshots/roulette.png)
 ![The Blackjack room](screenshots/blackjack.png)
 ![The Texas Hold'em room](screenshots/poker.png)
@@ -29,6 +29,7 @@ Or see every version on the [Releases page](https://github.com/MilkshakeSR/Midni
 ## Features
 
 - **Five complete games**: European Roulette, six-deck Blackjack with the Strategy Coach, No-Limit Texas Hold'em against twelve characters, Punto Banco Baccarat with the squeeze, and Opal five-reel slots with free spins and progressive jackpots. Each room has its own tutorials, statistics and achievements.
+- **The Grand Hall**: a 3D casino floor under a starry dome, with an entrance for each room. Glide from room to room, see your statistics and each room's tables and limits, watch Opal's jackpots, and pick up where you left off with **Recently played**. Prefer something calmer? The **Quick Lobby** shows a card for every room, with nothing moving.
 - **One balance**: chosen on your first visit and shared by every room, with free top-ups whenever you run low.
 - **Fair dealing**: every card, spin and reel uses a cryptographically seeded random number generator.
 - **One Settings window**: display, sound, accessibility, wellbeing, updates and data for the whole Casino, plus the current room's own options.
