@@ -1,0 +1,6 @@
+// Cloudflare settings: the finished browser game, served as plain files.
+{
+  "name": "midnightcasino",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./", "not_found_handling": "none" }
+}

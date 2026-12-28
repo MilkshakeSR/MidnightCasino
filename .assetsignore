@@ -1,0 +1,7 @@
+.git
+.github
+.nojekyll
+.wrangler
+node_modules
+CNAME
+wrangler.jsonc

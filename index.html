@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if (/^(www\.)?midnightcasinoonline\.com$/.test(location.hostname) && (location.hostname[0] === 'w' || location.protocol === 'http:')) location.replace('https://midnightcasinoonline.com/' + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Midnight Casino: play in your browser</title>
+<meta name="description" content="Five original casino games in your browser: roulette, blackjack, Texas Hold'em, baccarat and the Opal slots. Play money only, nothing to install.">
+<meta name="theme-color" content="#08030f">
+<link rel="canonical" href="https://midnightcasinoonline.com/">
+<style>
+html, body { margin: 0; height: 100%; background: #08030f; color: #f3e9d2; overflow: hidden; touch-action: none;
+	font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+#canvas { display: block; border: 0; }
+#canvas:focus { outline: none; }
+.screen { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+	gap: 1rem; padding: 1.25rem; box-sizing: border-box; text-align: center; background: #08030f; z-index: 1; overflow: auto; }
+.screen[hidden] { display: none; }
+h1 { margin: 0; color: #e8c874; font: 600 clamp(1.8rem, 6vw, 4rem)/1.1 Didot, "Bodoni 72", Georgia, serif; letter-spacing: .06em; }
+p { margin: 0; max-width: 36rem; line-height: 1.45; }
+.small { font-size: .875rem; color: #bfb198; }
+progress { width: min(24rem, 80vw); height: .5rem; accent-color: #e8c874; }
+a { color: #e8c874; }
+button { font: inherit; color: #f3e9d2; background: #1a0f28; border: 1px solid #e8c874; border-radius: .6rem; padding: .7rem 1.4rem; min-height: 2.75rem; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid #fff0c0; outline-offset: 3px; }
+#turn { z-index: 2; display: none; }
+@media (orientation: portrait) and (max-width: 700px) { #turn { display: flex; } }
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas" aria-label="Midnight Casino" tabindex="0">Your browser can't show this game. The free app is at milkshakesr.com.</canvas>
+<main id="loading" class="screen">
+	<h1>MIDNIGHT CASINO</h1>
+	<p id="message" role="status">Opening the doors…</p>
+	<progress id="bar" aria-label="Loading" max="100" value="0"></progress>
+	<button id="retry" type="button" hidden>Try again</button>
+	<p class="small">Play money only. Chips have no cash value and can't be bought or withdrawn. Your game is saved in this browser.</p>
+	<p class="small">If gambling ever stops being fun: <a href="https://gamblinghelponline.org.au">gamblinghelponline.org.au</a></p>
+	<p class="small"><a href="https://milkshakesr.com/projects/midnight-casino/">milkshakesr.com</a> has the free Mac and Windows app too.</p>
+</main>
+<div id="turn" class="screen"><h1>Turn your phone sideways</h1><p>The tables need a wide screen. On a computer, make the window wider.</p></div>
+<noscript><div class="screen"><p>Midnight Casino needs JavaScript to run in your browser.</p></div></noscript>
+<script>
+// Written by tools/build_web.sh: the big files, in pieces the website can serve.
+const MC_FILES = {"index.wasm": {"parts": ["casino-2862a06f11ad1579.bin"], "gzip": true}, "index.pck": {"parts": ["casino-96f2c5d8344e2233.bin", "casino-2690c8f8b084e5f8.bin", "casino-e3fc76780f4fd090.bin", "casino-b75ec32ed1a93f04.bin"], "gzip": false}};
+(function () {
+	const plain = window.fetch.bind(window);
+	window.fetch = function (what, options) {
+		const spec = MC_FILES[String(what && what.url ? what.url : what).split('?')[0].split('/').pop()];
+		if (!spec) return plain(what, options);
+		let at = 0, reader = null;
+		const pieces = new ReadableStream({
+			async pull(out) {
+				for (;;) {
+					if (!reader) {
+						if (at >= spec.parts.length) { out.close(); return; }
+						const r = await plain(spec.parts[at++]);
+						if (!r.ok) throw new Error('A game file is missing (' + r.status + ')');
+						reader = r.body.getReader();
+					}
+					const { done, value } = await reader.read();
+					if (!done) { out.enqueue(value); return; }
+					reader = null;
+				}
+			},
+		});
+		const body = spec.gzip ? pieces.pipeThrough(new DecompressionStream('gzip')) : pieces;
+		return Promise.resolve(new Response(body, { status: 200 }));
+	};
+}());
+</script>
+<script src="index.js"></script>
+<script>
+(function () {
+	const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":63067824,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+	const $ = (id) => document.getElementById(id);
+	const say = (text, retry) => {
+		$('message').textContent = text;
+		$('bar').hidden = !!retry;
+		$('retry').hidden = !retry;
+	};
+	$('retry').onclick = () => location.reload();
+	const start = () => {
+		const missing = Engine.getMissingFeatures({ threads: false });
+		if (missing.length || typeof DecompressionStream === 'undefined') {
+			say("This browser can't run the game. An up-to-date Safari, Chrome, Edge or Firefox can, and there's a free app for Mac and Windows.", true);
+			return Promise.resolve();
+		}
+		return new Engine(config).startGame({
+			onProgress: (now, all) => {
+				if (!all) return;
+				const pc = Math.min(100, Math.round(100 * now / all));
+				$('bar').value = pc;
+				$('message').textContent = pc < 100 ? 'Opening the doors… ' + pc + '%' : 'Lighting the tables…';
+			},
+		}).then(() => { $('loading').hidden = true; $('canvas').focus(); }, (err) => {
+			console.error(err);
+			say("The game couldn't be loaded. Check your connection, then try again.", true);
+		});
+	};
+	// One tab at a time: two would save over each other's chips.
+	if (navigator.locks) {
+		navigator.locks.request('midnight-casino', { ifAvailable: true }, (lock) => {
+			if (!lock) { say('Midnight Casino is already open in another tab. Close that one to play here.', true); return undefined; }
+			start();
+			return new Promise(() => {});
+		});
+	} else { start(); }
+}());
+</script>
+</body>
+</html>
+
