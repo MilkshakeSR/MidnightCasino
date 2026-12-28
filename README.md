@@ -13,6 +13,14 @@
 
 Or see every version on the [Releases page](https://github.com/MilkshakeSR/MidnightCasino/releases).
 
+## 🌐 Play in your browser
+
+[![Play in your browser](https://img.shields.io/badge/Play-In%20your%20browser-1f6f54?style=for-the-badge)](https://milkshakesr.com/play/midnight-casino/)
+
+No download needed: all five games run on the website, on a computer, phone or tablet. Your chips are saved in that browser, separately from the app. Tables with friends are in the Mac and Windows app only.
+
+Read more on the [Midnight Casino page](https://milkshakesr.com/projects/midnight-casino/).
+
 > **Play money only.** Chips have no cash value and can't be bought or withdrawn. No ads, no purchases, no gambling sites, and nothing is played over the internet.
 
 ## Screenshots
