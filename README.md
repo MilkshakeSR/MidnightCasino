@@ -27,6 +27,7 @@ Or see every version on the [Releases page](https://github.com/MilkshakeSR/Midni
 ## Features
 
 - **Five complete games**: European Roulette, six-deck Blackjack with the Strategy Coach, No-Limit Texas Hold'em against twelve characters, Punto Banco Baccarat with the squeeze, and Opal five-reel slots with free games and progressive jackpots. Each room has its own How to Play (on practice chips, with a quiz and a practice round) and a searchable **Rules & Payouts**.
+- **A roulette dealer and the Bet Lab**: a gloved hand turns the wheel and throws the ball, and the Bet Lab (on Roulette's card in the lobby) shows the exact odds of any bets you plan and simulates betting systems, without touching your chips. There's also a practice table, a beginner mode and a **Why?** button that explains every spin.
 - **The Grand Hall**: a 3D casino floor under a starry dome, with an entrance for each room and its own lounge music that follows you around and fades into each game. Pick up where you left off with **Recently played**, or switch to the calm **Quick Lobby**.
 - **One balance** for every room, with free top-ups whenever you run low (or Unlimited mode).
 - **Your profile**: a member card, statistics for every room, achievements, the history of every round, and **Stats** charts of your balance and results over time, with an honest look at how each game's house edge works out.
@@ -37,6 +38,7 @@ Or see every version on the [Releases page](https://github.com/MilkshakeSR/Midni
 - **Play with friends on the same Wi-Fi**: Texas Hold'em against each other, or Blackjack together against the dealer (see below).
 - **Bring your games with you**: played the standalone Midnight games on this Mac? **Import from my games** brings in their statistics, achievements, history and chips, without changing their own saves.
 - **Fair dealing**: every card, spin and reel uses a cryptographically seeded random number generator, and the tests check the wallet adds up over thousands of random rounds in every game.
+- **News & tips**: a tip of the day in the lobby, plus news and common questions, fetched from [milkshakesr.com](https://milkshakesr.com) (you can turn it off).
 - **Wellbeing built in**: optional time reminders, reality checks and a session limit.
 - **Comfortable**: fullscreen on any display, full keyboard and game controller support (Xbox, PlayStation, Switch Pro, Steam Deck), larger text, reduce motion and high-contrast options.
 
@@ -74,7 +76,7 @@ Midnight Casino checks this page for a new version at most once a day (turn it o
 
 ## Privacy
 
-Everything stays on your computer. The only thing that goes online is the optional update check, which asks GitHub for the latest version (and, when you choose Update Now, downloads it). Tables with friends use your local network only. No accounts, analytics or tracking.
+Everything stays on your computer. Two optional things go online: the update check, which asks GitHub for the latest version (and, when you choose Update Now, downloads it), and News & tips, which reads one public text file from milkshakesr.com. Both can be turned off in Settings, and neither sends anything about you. Tables with friends use your local network only. No accounts, analytics or tracking.
 
 ## Play responsibly
 
